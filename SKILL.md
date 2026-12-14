@@ -1,6 +1,6 @@
 ---
 name: muse-daily-briefing
-description: 每日简报系统——中文快讯（早/午/晚）、每日要闻、GitHub 热门榜、投资通识，定时采集、栏目分工去重、生成自包含 HTML 小部件交付、附语音版朗读、发进带日期旁聊并本地存档。当用户说「帮我做每日简报」「装上简报系统」「每天早上给我发新闻/快讯/热榜」或要求调整简报栏目、时间、声音时使用。
+description: Daily briefing system for Muse — Chinese flash news (morning/midday/evening), daily digest, GitHub hot list, and investing basics; scheduled collection, editorial dedup across columns, self-contained HTML widget delivery, voice editions, dated side chats, and local archiving. Use when the user asks to install/set up daily briefings, wants news/flash/hot-list delivered every morning, or wants to adjust briefing columns, times, or voice. 每日简报系统——中文快讯（早/午/晚）、每日要闻、GitHub 热门榜、投资通识，定时采集、栏目分工去重、生成自包含 HTML 小部件交付、附语音版朗读、发进带日期旁聊并本地存档。当用户说「帮我做每日简报」「装上简报系统」「每天早上给我发新闻/快讯/热榜」或要求调整简报栏目、时间、声音时使用。
 ---
 
 # Muse 每日简报技能包

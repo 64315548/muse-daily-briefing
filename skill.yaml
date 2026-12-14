@@ -3,7 +3,7 @@ version: 0.1.0
 license: MIT
 entry: SKILL.md
 description:
-  zh: 每日简报系统——中文快讯（早/午/晚）、每日要闻、GitHub 热门榜、投资通识，定时采集、栏目分工去重、生成自包含 HTML 小部件交付、附语音版朗读、发进带日期旁聊并本地存档。
   en: Daily briefing system for Muse — Chinese flash news (morning/midday/evening), daily digest, GitHub hot list, and investing basics; scheduled collection, editorial dedup, self-contained HTML widget delivery, voice editions, dated side chats, and local archiving.
+  zh: 每日简报系统——中文快讯（早/午/晚）、每日要闻、GitHub 热门榜、投资通识，定时采集、栏目分工去重、生成自包含 HTML 小部件交付、附语音版朗读、发进带日期旁聊并本地存档。
 author: peng
 homepage: https://github.com/64315548/muse-daily-briefing
