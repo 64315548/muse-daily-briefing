@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日要闻 No.{{期号}} · {{YYYY-MM-DD}}</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --ink: #14181f;
+    --ink-2: #3d4654;
+    --ink-3: #6b7480;
+    --line: #e3e6eb;
+    --fin: #b42318; --fin-bg: #fef3f2;
+    --pol: #175cd3; --pol-bg: #eff8ff;
+    --tech: #5925dc; --tech-bg: #f4f3ff;
+    --life: #067647; --life-bg: #ecfdf3;
+    --intl: #b54708; --intl-bg: #fffaeb;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.05);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+    line-height: 1.72; font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
+  header.masthead { padding: 4px 0 26px; border-bottom: 2px solid var(--ink); margin-bottom: 26px; }
+  .kicker { font-size: 12px; letter-spacing: .18em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 10px; }
+  h1 { font-size: 34px; line-height: 1.22; margin: 0 0 12px; letter-spacing: -.02em; font-weight: 750; color: var(--ink); }
+  .dek { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+  .chip { font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); }
+  .card { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin: 16px 0; box-shadow: var(--shadow); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .tag.fin { color: var(--fin); background: var(--fin-bg); }
+  .tag.pol { color: var(--pol); background: var(--pol-bg); }
+  .tag.tech { color: var(--tech); background: var(--tech-bg); }
+  .tag.life { color: var(--life); background: var(--life-bg); }
+  .tag.intl { color: var(--intl); background: var(--intl-bg); }
+  .card h2 { font-size: 20px; line-height: 1.4; margin: 0 0 10px; color: var(--ink); }
+  .card h3 { font-size: 13px; letter-spacing: .08em; color: var(--ink-3); margin: 16px 0 4px; text-transform: uppercase; }
+  .card p { color: var(--ink); margin: 6px 0; }
+  .card .src { color: var(--ink-3); font-size: 13px; }
+  .card .src a { color: var(--pol); text-decoration: none; word-break: break-all; }
+  .foot { color: var(--ink-3); font-size: 13px; margin-top: 28px; }
+  @media (max-width: 640px) { .wrap { padding: 24px 14px 48px; } h1 { font-size: 27px; } .card { padding: 18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="kicker">每日要闻 · No.{{期号}}</div>
+    <h1>{{YYYY年M月D日}}要闻</h1>
+    <p class="dek">{{一句话导读：本期主线是什么。选题以国内政策、民生、国内金融为主；与当日快讯已报事件去重，无新角度不重复选入。}}</p>
+    <div class="chips">
+      <span class="chip">金融</span><span class="chip">政策</span><span class="chip">科技</span><span class="chip">民生</span><span class="chip">国际</span>
+    </div>
+  </header>
+
+  <!-- 五类颜色：金融 fin / 政策 pol / 科技 tech / 民生 life / 国际 intl，tag 类名换对应后缀即可。 -->
+  <article class="card">
+    <span class="tag pol">政策</span>
+    <h2>{{条目标题}}</h2>
+    <h3>事件事实</h3>
+    <p>{{事实段：谁、何时、做了什么、关键数字。数字注明来源。}}</p>
+    <h3>深度解析</h3>
+    <p>{{为什么重要、影响谁、接下来看什么。推测与事实分开写。}}</p>
+    <h3>术语速查</h3>
+    <p><b>{{术语}}</b>：{{一句话解释。}}</p>
+    <p class="src">原文来源：<a href="{{原文链接}}">{{来源名}}</a></p>
+  </article>
+
+  <article class="card">
+    <span class="tag life">民生</span>
+    <h2>{{条目标题}}</h2>
+    <h3>事件事实</h3>
+    <p>{{事实段。}}</p>
+    <h3>深度解析</h3>
+    <p>{{解析段。}}</p>
+    <h3>术语速查</h3>
+    <p><b>{{术语}}</b>：{{解释。}}</p>
+    <p class="src">原文来源：<a href="{{原文链接}}">{{来源名}}</a></p>
+  </article>
+
+  <!-- 按需复制 .card 块增减条目，一般 10 条左右，按「热度 × 生活落地」排序。 -->
+
+  <div class="foot">由 muse-daily-briefing 生成 · No.{{期号}} · {{日期}} · 内容经来源核实，未核实处已标注。</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# 生成的简报产物不进仓库（HTML/MP3/讲稿/状态文件）
+briefings-*/
+*.mp3
+*-讲稿.txt
+progress*.json
+last-issue.json
+notes/
+
+# 本地配置与密钥
+.env
+*.local.*
+config.local.*
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+__pycache__/

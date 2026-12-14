@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中文快讯 · 早报 · {{日期}}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1ea;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 48px}.card{background:#ffffff;color:#1f2937;border:1px solid #e5ded0;border-radius:16px;padding:26px 28px;box-shadow:0 8px 30px rgba(31,41,55,.08)}
+.date{color:#6b7280;font-size:14px;letter-spacing:.08em}h1{color:#111827;font-size:30px;margin:6px 0 4px}.sub{color:#374151;font-size:15px}
+.points{background:#fff7ed;color:#7c2d12;border-left:5px solid #ea580c;border-radius:10px;padding:14px 18px;margin:20px 0}
+.points b{color:#9a3412}.item{border-top:1px solid #e5e7eb;padding:18px 0}.item h2{color:#111827;font-size:19px;line-height:1.45;margin:0 0 8px}
+.num{display:inline-block;background:#111827;color:#ffffff;border-radius:999px;width:26px;height:26px;line-height:26px;text-align:center;font-size:14px;margin-right:8px;vertical-align:2px}
+p{color:#1f2937;margin:7px 0}.impact{color:#b91c1c;background:#fef2f2;border-left:4px solid #dc2626;border-radius:8px;padding:10px 14px}
+.impact b{color:#991b1b}.src{color:#4b5563;font-size:13px}.src a{color:#1d4ed8;text-decoration:none;word-break:break-all}
+.glossary{background:#eff6ff;color:#1e3a5f;border-radius:14px;padding:20px 22px;margin-top:26px}.glossary h2{color:#1e40af;margin-top:0}
+.glossary li{color:#1f2937;margin:8px 0}.glossary b{color:#1e40af}.foot{color:#6b7280;font-size:13px;margin-top:22px}
+@media(max-width:640px){.card{padding:20px 16px}h1{font-size:25px}}
+</style></head><body><div class="wrap"><div class="card">
+<div class="date">{{YYYY年M月D日 星期X}} · 中文快讯 · {{早报/午报/晚报}}</div>
+<h1>国际财经科技快讯</h1>
+<div class="sub">来源：{{来源列表，如 华尔街见闻·全球快讯、BBC 财经/国际/科技、CoinDesk、德国之声中文、法国国际广播电台中文}}（英文已译成中文；个别条目标注综合来源）。</div>
+<div class="points"><b>今日要点：</b>{{三到五句概括本期最重要的事，每句对应下面一条。}}</div>
+
+<div class="item">
+<h2><span class="num">1</span>{{条目标题：一句话说清发生了什么}}</h2>
+<p>{{事实段：时间、主体、数字。数字注明来源与时点；项目方/厂商自称的数字标注为「宣称」。}}</p>
+<p class="impact"><b>影响：</b>{{这条对市场/行业/读者的影响，红色标注。没有把握的判断写明是推测。}}</p>
+<p class="src">来源：<a href="{{原文链接}}">{{来源名}}</a></p>
+</div>
+
+<div class="item">
+<h2><span class="num">2</span>{{条目标题}}</h2>
+<p>{{事实段。}}</p>
+<p class="impact"><b>影响：</b>{{影响段。}}</p>
+<p class="src">来源：<a href="{{原文链接}}">{{来源名}}</a></p>
+</div>
+
+<!-- 按需复制 .item 块增减条目，一般 12–17 条。 -->
+
+<div class="glossary">
+<h2>重点名词解读</h2>
+<ul>
+<li><b>{{名词}}</b>：{{一到两句通俗解释，只解读本期出现的国际财经科技名词。}}</li>
+<li><b>{{名词}}</b>：{{解释。}}</li>
+</ul>
+</div>
+
+<div class="foot">由 muse-daily-briefing 生成 · {{日期}} · 内容经来源核实，未核实处已标注。</div>
+</div></div></body></html>
