@@ -52,21 +52,22 @@ Muse 会读取 `SKILL.md`，把技能装进 `~/workspace/custom-skills/`，并�
 - **声音**：朗读声音（先试听再选），以及每期语音时长。
 - **存档目录**：HTML / MP3 存到哪里；目录不可用时如实汇报，不静默改存别处。
 
-### 真实运行截图
+### 效果示例
 
-<!-- TODO: 发布前补真实运行截图（带日期旁聊 + HTML 小部件 + 语音附件），截图前脱敏个人信息。 -->
-
-截图待补：作者系统每日真实运行，发布时附上旁聊摘要、HTML 小部件展开效果与语音附件的截图。
+不用安装就能先看版式：[templates/flash-news.html](templates/flash-news.html)（快讯版：今日要点、红色影响标注、重点名词解读）与 [templates/daily-news.html](templates/daily-news.html)（要闻版：五类颜色卡片）内含标注「示例」的虚构条目，下载后用浏览器打开即可预览。真实运行时，每期内容由 Muse 采集核实后填入同一版式。
 
 ### 目录结构
 
 ```
 ├── SKILL.md                  # Muse 技能说明（触发场景/工作流程/关键坑）
+├── skill.yaml                # 技能元数据（名称/版本/许可证/入口）
 ├── templates/
-│   ├── flash-news.html       # 快讯版 HTML 模板（脱敏占位示例）
-│   └── daily-news.html       # 要闻版 HTML 模板（脱敏占位示例）
+│   ├── flash-news.html       # 快讯版 HTML 模板（含示例条目，打开可预览）
+│   └── daily-news.html       # 要闻版 HTML 模板（含示例条目，打开可预览）
 ├── examples/
 │   └── sample-digest.md      # 旁聊摘要示例（脱敏）
+├── CHANGELOG.md              # 版本记录
+├── CHANGELOG.md              # release history
 └── LICENSE                   # MIT
 ```
 
@@ -124,21 +125,22 @@ Muse confirms each item with you at install time; all can be changed later:
 - **Voice**: narration voice (audition first), and per-edition length.
 - **Archive directory**: where HTML / MP3 are saved; if unavailable, the run reports it honestly instead of silently writing elsewhere.
 
-### Screenshots
+### Preview
 
-<!-- TODO: add real screenshots before publishing (dated side chat + HTML widget + voice attachment), with personal data removed. -->
-
-Screenshots to be added: the author's system runs daily; the release will include the side-chat digest, the opened HTML widget, and the voice attachment.
+See the layout before installing: [templates/flash-news.html](templates/flash-news.html) (flash edition: today's highlights, red impact notes, glossary) and [templates/daily-news.html](templates/daily-news.html) (digest edition: five colour-coded card categories) contain fictional entries marked "示例" (example) — download and open in a browser. In real runs, Muse fills the same layout with collected, verified content.
 
 ### Layout
 
 ```
 ├── SKILL.md                  # Muse skill spec (triggers / workflow / pitfalls)
+├── skill.yaml                # skill metadata (name / version / license / entry)
 ├── templates/
-│   ├── flash-news.html       # flash-news HTML template (sanitized placeholder)
-│   └── daily-news.html       # daily-digest HTML template (sanitized placeholder)
+│   ├── flash-news.html       # flash-news HTML template (example entries, open to preview)
+│   └── daily-news.html       # daily-digest HTML template (example entries, open to preview)
 ├── examples/
 │   └── sample-digest.md      # side-chat digest example (sanitized)
+├── CHANGELOG.md              # 版本记录
+├── CHANGELOG.md              # release history
 └── LICENSE                   # MIT
 ```
 
