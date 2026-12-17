@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>恋爱安全感指数测试</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: linear-gradient(160deg, #fff1f2, #ffe4e6 55%, #ffd6dd); color: #3f2a2e; min-height: 100vh; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 26px 18px 48px; }
+  .card { background: #fffafa; border-radius: 24px; padding: 32px 24px; box-shadow: 0 12px 36px rgba(190,60,90,.16); }
+  .badge { display: inline-block; background: #e11d48; color: #fff; border-radius: 999px; padding: 4px 14px; font-size: 13px; letter-spacing: 2px; }
+  .center { text-align: center; }
+  h1 { font-size: 30px; line-height: 1.35; margin: 16px 0 10px; color: #881337; }
+  .sub { color: #9f5b6b; font-size: 15px; line-height: 1.8; }
+  .points { display: flex; gap: 10px; margin: 22px 0 6px; }
+  .points div { flex: 1; background: #fff1f2; border-radius: 14px; padding: 12px 6px; text-align: center; font-size: 13px; color: #9f1239; line-height: 1.6; }
+  .points b { display: block; font-size: 19px; color: #e11d48; }
+  .btn { display: block; width: 100%; padding: 16px; margin-top: 14px; font-size: 17px; border-radius: 16px; border: 2px solid #fecdd3; background: #fff; color: #3f2a2e; cursor: pointer; text-align: left; line-height: 1.5; transition: all .15s; }
+  .btn:hover, .btn:active { border-color: #e11d48; background: #fff1f2; }
+  .btn.main { background: #e11d48; color: #fff; border-color: #e11d48; text-align: center; font-size: 19px; font-weight: 700; letter-spacing: 2px; }
+  .btn.ghost { text-align: center; color: #9f1239; font-size: 15px; }
+  .prog { height: 8px; background: #ffe4e6; border-radius: 4px; overflow: hidden; margin-bottom: 20px; }
+  .prog > div { height: 100%; background: #e11d48; width: 0; transition: width .3s; }
+  .qnum { color: #c26d80; font-size: 14px; margin-bottom: 8px; }
+  .qtext { font-size: 21px; line-height: 1.6; margin-bottom: 10px; color: #4c0519; font-weight: 600; }
+  .score { font-size: 64px; font-weight: 800; color: #e11d48; line-height: 1.1; }
+  .score small { font-size: 18px; color: #c26d80; font-weight: 400; }
+  .level { display: inline-block; background: #fff1f2; color: #be123c; border-radius: 999px; padding: 5px 16px; font-size: 15px; margin: 8px 0 4px; }
+  .rname { font-size: 34px; text-align: center; letter-spacing: 4px; margin: 14px 0 4px; color: #881337; font-weight: 800; }
+  .rtitle { text-align: center; color: #e11d48; font-size: 15px; letter-spacing: 2px; margin-bottom: 18px; }
+  .dim { margin: 14px 0; }
+  .dim .lab { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px; color: #4c0519; }
+  .dim .lab span:last-child { color: #e11d48; font-weight: 700; }
+  .bar { height: 12px; background: #ffe4e6; border-radius: 6px; overflow: hidden; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #fb7185, #e11d48); border-radius: 6px; transition: width .8s; }
+  .dim .note { font-size: 13px; color: #9f5b6b; margin-top: 5px; line-height: 1.6; }
+  h3 { font-size: 17px; color: #881337; margin: 24px 0 8px; padding-left: 10px; border-left: 4px solid #e11d48; }
+  .rdesc { line-height: 1.9; font-size: 16px; color: #3f2a2e; }
+  ul.tips { list-style: none; }
+  ul.tips li { line-height: 1.8; font-size: 15px; padding: 8px 12px; background: #fff7f8; border-radius: 12px; margin-top: 8px; }
+  .lock { margin-top: 26px; border: 2px dashed #fda4af; border-radius: 18px; padding: 20px; text-align: center; background: #fff7f8; }
+  .lock .t { font-size: 18px; font-weight: 700; color: #881337; }
+  .lock p { font-size: 14px; color: #9f5b6b; line-height: 1.8; margin-top: 8px; }
+  .lock .price { font-size: 22px; color: #e11d48; font-weight: 800; margin-top: 10px; }
+  .lock .price s { font-size: 15px; color: #c26d80; font-weight: 400; }
+  .foot { text-align: center; color: #c26d80; font-size: 12px; margin-top: 22px; line-height: 1.8; }
+  .toast { position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%); background: #4c0519; color: #fff; padding: 10px 22px; border-radius: 999px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .toast.show { opacity: .92; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="app"></div>
+  <div class="foot">本测试为情感心理自测，仅供娱乐与自我了解<br>不是医学或心理诊断，也不涉及占卜命理</div>
+</div>
+<div class="toast" id="toast">已复制，去发给TA吧</div>
+<script>
+// 维度: sec 安全感 / pos 占有欲 / exp 沟通表达 / stb 情绪稳定，每题选项分值 0-3
+const QS = [
+  // 安全感
+  {d:"sec", q:"对方几小时没回消息，{p}的第一反应是？", o:[["应该在忙，晚点会回",3],["有点不安，但能等",2],["反复打开聊天框看",1],["完了，TA是不是不在乎了",0]]},
+  {d:"sec", q:"吵架后对方说想静静，{p}会？", o:[["给空间，晚点再聊",3],["答应了，心里还是慌",2],["追着要一个说法",1],["那就冷战到底，看谁先低头",0]]},
+  {d:"sec", q:"{p}相信对方不会轻易离开这段关系吗？", o:[["很相信，心里有底",3],["大体相信，偶尔动摇",2],["不太确定，要靠确认",1],["总觉得随时会被丢下",0]]},
+  {d:"sec", q:"对方和异性朋友正常来往，{p}的感受是？", o:[["正常社交，没什么",3],["有一点介意，但能接受",2],["很介意，希望TA避嫌",1],["完全不能接受，必须断联",0]]},
+  {d:"sec", q:"在关系里，{p}敢直接提自己的需求吗？", o:[["敢，说出来才好解决",3],["看情况，重要的会说",2],["不太敢，怕对方嫌麻烦",1],["不敢，怕一提就吵架或被冷落",0]]},
+  // 占有欲
+  {d:"pos", q:"{p}想知道对方一整天的行程吗？", o:[["不用，知道大概就行",0],["报备一下更安心",1],["想知道，越细越好",2],["必须随时能联系上、能定位",3]]},
+  {d:"pos", q:"{p}会想查看对方的手机吗？", o:[["不会，这是隐私",0],["好奇，但不会真看",1],["看过，或者很想看",2],["觉得恋人之间就该互相公开",3]]},
+  {d:"pos", q:"对方单独和朋友聚会，{p}会？", o:[["玩得开心，回来聊聊",0],["有点失落，但不拦着",1],["希望TA早点回来陪自己",2],["不高兴，最好别去",3]]},
+  {d:"pos", q:"{p}在意对方有没有在朋友圈公开关系吗？", o:[["不在意，两个人知道就行",0],["公开了会更开心",1],["很在意，不公开就是心虚",2],["不公开就觉得没被认真对待",3]]},
+  {d:"pos", q:"对方对别人特别好一点，{p}会吃醋吗？", o:[["基本不会",0],["偶尔小吃醋",1],["经常吃醋，要哄才好",2],["醋意很强，会闹脾气",3]]},
+  // 沟通表达
+  {d:"exp", q:"不开心的时候，{p}会直接说出来吗？", o:[["会直说，不憋着",3],["会说，但要先缓一缓",2],["不说，等对方自己发现",1],["生闷气，越想越委屈",0]]},
+  {d:"exp", q:"喜欢和想念，{p}表达得多吗？", o:[["经常说，也经常做",3],["偶尔说，行动更多",2],["很少说，心里有就行",1],["基本不表达，觉得肉麻",0]]},
+  {d:"exp", q:"需要安慰的时候，{p}会开口吗？", o:[["会，直接说我需要你",3],["会暗示，看对方懂不懂",2],["不太会，怕显得矫情",1],["不会，自己消化",0]]},
+  {d:"exp", q:"发生矛盾，{p}愿意先沟通吗？", o:[["愿意，解决问题优先",3],["看谁的错，错的先开口",2],["等对方先来哄",1],["拒绝沟通，先冷处理",0]]},
+  {d:"exp", q:"日常小事，{p}的分享欲强吗？", o:[["很强，什么都想分享",3],["有意思的会分享",2],["偶尔分享",1],["基本不分享，各过各的",0]]},
+  // 情绪稳定
+  {d:"stb", q:"情绪上头时，{p}会说伤人的话吗？", o:[["不会，再气也守底线",3],["偶尔，说完会后悔",2],["经常，气头上管不住",1],["专挑最痛的话说",0]]},
+  {d:"stb", q:"一件小事，{p}会放大成大问题吗？", o:[["不会，就事论事",3],["偶尔会联想很多",2],["经常翻旧账、越想越大",1],["一点小事能吵一整天",0]]},
+  {d:"stb", q:"冷战一般持续多久？", o:[["不冷战，当天说开",3],["几小时就和好",2],["一两天",1],["好几天，谁也不理谁",0]]},
+  {d:"stb", q:"自己压力大的时候，{p}会迁怒对方吗？", o:[["不会，分得很清",3],["偶尔语气不好，会道歉",2],["经常把情绪倒给对方",1],["对方就是出气筒",0]]},
+  {d:"stb", q:"吵完架，{p}恢复得快吗？", o:[["很快，翻篇不记仇",3],["睡一觉就好多了",2],["要缓好几天",1],["表面和好，心里一直记着",0]]}
+];
+const DIMS = {
+  sec:{name:"安全感", note:v=>v>=70?"心里有底，不靠反复确认来证明被爱。":v>=45?"大体安稳，但一有风吹草动就容易多想。":"很容易患得患失，需要很多确认才安心。"},
+  pos:{name:"占有欲", note:v=>v>=70?"占有欲很强，爱得热烈，但容易让对方喘不过气。":v>=45?"有点黏人，在意对方的一举一动。":"给对方空间感很足，信任感强。"},
+  exp:{name:"沟通表达", note:v=>v>=70?"有话直说，需求和爱意都表达得很清楚。":v>=45?"愿意沟通，但有些话还是习惯憋着。":"不爱表达，委屈和爱意都藏在心里。"},
+  stb:{name:"情绪稳定", note:v=>v>=70?"情绪稳得住，吵架也不失控。":v>=45?"大体稳定，偶尔上头。":"情绪起伏大，小事也容易掀起大浪。"}
+};
+const TYPES = {
+  harbor:{name:"安稳港湾型", title:"被爱着，也爱得从容",
+    desc:"在关系里，{p}是那个让人安心的人。不查岗、不闹腾，有事说事，吵完能翻篇。对方跟{p}在一起不用猜、不用哄，日子越过越踏实。这种状态不是天生的，是{p}对自己和关系都有底气。",
+    good:["信任感强，不内耗","沟通直接，问题不过夜","情绪稳定，是关系的定海神针"],
+    bad:["太稳了，有时显得不够热烈","习惯自己扛，忘了也可以示弱"],
+    self:["偶尔主动制造一点小惊喜，稳中带甜","累的时候也说出来，被照顾不丢人"],
+    partner:["别把{p}的稳定当理所当然，回应要跟上","多给一点仪式感，{p}嘴上不说心里都记着"],
+    match:"热烈黏人型——一个稳、一个热，正好互补"},
+  clingy:{name:"热烈黏人型", title:"爱得很满，也怕失去",
+    desc:"{p}爱一个人是全心全意的：想黏着、想报备、想被公开、想成为对方的第一顺位。热烈是真的，患得患失也是真的。对方回消息慢一点，{p}的脑子里已经演完了一整部剧。不是作，是太在乎，又太怕失去。",
+    good:["爱意浓烈，对方能真切感受到","投入度高，愿意为关系付出","心思细腻，很会照顾人"],
+    bad:["查岗和试探容易把对方推远","情绪被对方的回应牵着走"],
+    self:["把注意力分一半回自己身上，有自己的生活才不慌","想确认的时候先等10分钟，多数焦虑会自己降下去"],
+    partner:["多报备、多回应，{p}要的其实只是确定感","别用冷处理惩罚{p}，那只会让焦虑翻倍"],
+    match:"安稳港湾型——对方的稳定正好接得住这份热烈"},
+  distant:{name:"独立疏离型", title:"爱在心里，嘴上不说",
+    desc:"{p}不是不爱，是表达方式太克制：不查岗、不黏人、不说情话，需要空间，也给对方空间。对方常常摸不准{p}的心思，甚至怀疑自己是不是不被爱。其实{p}的爱都藏在行动和细节里，只是没说出口。",
+    good:["独立不黏人，相处没压力","尊重边界，信任对方","遇事冷静，不情绪化"],
+    bad:["冷感容易让对方没安全感","委屈憋久了，一爆发就是大问题"],
+    self:["每天多说一句具体的喜欢，不用长篇大论","需要安慰时直接开口，对方不是读心术"],
+    partner:["别逼{p}表态，看行动比看嘴更准","给空间不等于不管，定期主动靠近一下"],
+    match:"安稳港湾型——不追不逼，细水长流"},
+  tug:{name:"拉扯纠结型", title:"一边靠近，一边推开",
+    desc:"{p}在关系里常常自己跟自己打架：想被爱，又怕受伤；想靠近，又忍不住试探和推开。好的时候甜得不行，闹起来又像要散伙。这种拉扯大多来自过去的经历，不是不爱，是还没学会安稳地爱。",
+    good:["感情浓度高，爱得认真","对关系的变化很敏锐","愿意反思，不是完全不讲理"],
+    bad:["试探和推开会消耗对方的耐心","情绪过山车，两个人一起累"],
+    self:["分清「事实」和「想象」，别拿想象惩罚对方","吵架先暂停20分钟，冷静了再谈"],
+    partner:["态度要稳，别跟着情绪一起上头","把规则说在前面：吵架不提分手、不冷战过夜"],
+    match:"安稳港湾型——稳定的回应能慢慢治好拉扯"}
+};
+let mode = "self", idx = 0, answers = [];
+const app = document.getElementById("app");
+const P = () => mode === "self" ? "我" : "TA";
+const fill = s => s.replaceAll("{p}", P());
+
+function home(){
+  idx = 0; answers = [];
+  app.innerHTML = `
+    <div class="center"><span class="badge">情感心理自测</span>
+    <h1>恋爱安全感<br>指数测试</h1>
+    <p class="sub">为什么TA一不回消息，你就开始胡思乱想？<br>20道题，测出你在恋爱里的真实状态</p></div>
+    <div class="points">
+      <div><b>20题</b>约3分钟</div>
+      <div><b>4维度</b>深度解析</div>
+      <div><b>双视角</b>测自己/测TA</div>
+    </div>
+    <button class="btn main" onclick="start('self')">给自己测</button>
+    <button class="btn ghost" onclick="start('ta')">测测TA是什么样</button>
+    <p class="sub center" style="margin-top:16px;font-size:13px">已有 12,000+ 人测过 · 测完发给对象互测</p>`;
+}
+function start(m){ mode = m; idx = 0; answers = []; renderQ(); }
+function renderQ(){
+  const q = QS[idx];
+  app.innerHTML = `
+    <div class="prog"><div style="width:${idx/QS.length*100}%"></div></div>
+    <div class="qnum">第 ${idx+1} / ${QS.length} 题</div>
+    <div class="qtext">${fill(q.q)}</div>
+    ${q.o.map((o,i)=>`<button class="btn" onclick="pick(${o[1]})">${"ABCD"[i]}. ${o[0]}</button>`).join("")}
+    ${idx>0?`<button class="btn ghost" onclick="back()">上一题</button>`:""}`;
+  window.scrollTo(0,0);
+}
+function pick(v){ answers.push(v); idx++; idx<QS.length ? renderQ() : report(); }
+function back(){ answers.pop(); idx--; renderQ(); }
+
+function report(){
+  const sum = {sec:0,pos:0,exp:0,stb:0}, cnt = {sec:0,pos:0,exp:0,stb:0};
+  QS.forEach((q,i)=>{ sum[q.d]+=answers[i]; cnt[q.d]++; });
+  const pct = {}; for(const d in sum) pct[d] = Math.round(sum[d]/(cnt[d]*3)*100);
+  const total = Math.round(pct.sec*0.4 + pct.stb*0.25 + pct.exp*0.2 + (100-pct.pos)*0.15);
+  const level = total>=80?"安全感爆棚":total>=65?"安稳踏实":total>=50?"时稳时慌":total>=35?"患得患失":"极度不安";
+  let type;
+  if(pct.exp<40 && pct.sec>=50) type = TYPES.distant;
+  else if(pct.sec>=65 && pct.pos<60) type = TYPES.harbor;
+  else if(pct.pos>=65 && pct.sec<55) type = TYPES.clingy;
+  else type = TYPES.tug;
+  const who = mode==="self" ? "我" : "TA";
+  const share = `我刚测了恋爱安全感指数：${total}分（${level}），类型是「${type.name}」。你也测测，看咱俩合不合拍？`;
+  app.innerHTML = `
+    <div class="center"><span class="badge">${who}的测试报告</span>
+    <div class="score" style="margin-top:14px">${total}<small> / 100分</small></div>
+    <div class="level">安全感等级：${level}</div>
+    <div class="rname">${type.name}</div>
+    <div class="rtitle">${type.title}</div></div>
+    ${Object.keys(DIMS).map(d=>`
+      <div class="dim">
+        <div class="lab"><span>${DIMS[d].name}</span><span>${pct[d]}分</span></div>
+        <div class="bar"><div style="width:${pct[d]}%"></div></div>
+        <div class="note">${DIMS[d].note(pct[d])}</div>
+      </div>`).join("")}
+    <h3>类型解析</h3><p class="rdesc">${fill(type.desc)}</p>
+    <h3>${who}的闪光点</h3><ul class="tips">${type.good.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <h3>容易踩的雷</h3><ul class="tips">${type.bad.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <h3>给${who}的建议</h3><ul class="tips">${type.self.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <h3>和${who}相处的小贴士</h3><ul class="tips">${type.partner.map(x=>`<li>${fill(x)}</li>`).join("")}</ul>
+    <h3>最适配的类型</h3><p class="rdesc">${type.match}</p>
+    <div class="lock">
+      <div class="t">深度版报告 · 已锁定</div>
+      <p>40题进阶版 + 双人匹配度分析<br>你们的冲突模式 / 吵架修复手册 / 30天安全感提升计划</p>
+      <div class="price">¥9.9 <s>¥19.9</s></div>
+      <p>下单深度版后，客服发送解锁方式</p>
+    </div>
+    <button class="btn main" onclick="copyShare()">复制结果，发给对象互测</button>
+    <button class="btn ghost" onclick="start('${mode==="self"?"ta":"self"}')">${mode==="self"?"再测测TA":"再测测我自己"}</button>
+    <button class="btn ghost" onclick="home()">重新测试</button>`;
+  window.__share = share;
+  window.scrollTo(0,0);
+}
+function copyShare(){
+  const t = window.__share || "";
+  const done = () => { const el=document.getElementById("toast"); el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2000); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(()=>fallbackCopy(t,done)); }
+  else fallbackCopy(t,done);
+}
+function fallbackCopy(t,done){
+  const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta); done();
+}
+home();
+</script>
+</body>
+</html>
